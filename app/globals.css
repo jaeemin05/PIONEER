@@ -1797,6 +1797,10 @@
             gap: 16px;
             margin-bottom: 32px;
         }
+        .admin-tabs {
+            display: flex;
+            gap: 8px;
+        }
         .admin-title {
             font-family: 'Space Grotesk', sans-serif;
             font-size: 22px;

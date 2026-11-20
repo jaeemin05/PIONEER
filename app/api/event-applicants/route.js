@@ -5,8 +5,10 @@
 // 유입코드→지역원 이름 해석은 여기(Vercel)에서 하지 않음: Cloudflare Bot Fight Mode가
 // Vercel 서버 egress를 막아 또치 서버 호출이 항상 실패했음(HTML 챌린지 응답).
 // 대신 Apps Script(Google 인프라, 차단 안 됨)가 시트에 쓰는 시점에 이미 이름으로 바꿔서 저장함.
+const TABS = ['신청', '수험생'];
+
 export async function POST(request) {
-  const { pw } = await request.json().catch(() => ({}));
+  const { pw, tab } = await request.json().catch(() => ({}));
 
   if (!process.env.ADMIN_PW || pw !== process.env.ADMIN_PW) {
     return Response.json({ ok: false, error: 'unauthorized' }, { status: 401 });
@@ -23,7 +25,9 @@ export async function POST(request) {
   }
 
   try {
-    const url = `${scriptUrl}?action=list&token=${encodeURIComponent(token)}`;
+    // 시트 탭 — 정해진 이름만 Apps Script로 넘김
+    const sheet = TABS.includes(tab) ? tab : TABS[0];
+    const url = `${scriptUrl}?action=list&token=${encodeURIComponent(token)}&sheet=${encodeURIComponent(sheet)}`;
     const res = await fetch(url, { cache: 'no-store' });
     const data = await res.json();
     return Response.json(data);
