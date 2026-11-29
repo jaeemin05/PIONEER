@@ -19,7 +19,7 @@ export default function Header() {
       <nav>
         <a href="#narrative">Story</a>
         <a href="#shop">The PLANET</a>
-        <a href="#binary">자매 세트</a>
+        <a href="#binary">Binary</a>
         <a
           href="#"
           className="h-btn nav-cta"

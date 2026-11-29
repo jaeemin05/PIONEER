@@ -18,13 +18,13 @@ export default function Binary() {
   return (
     <section id="binary" className="section">
       <div className="section-inner">
-        <div className="section-label">Binary · 자매 세트</div>
+        <div className="section-label">Binary</div>
         <h2 className="h-h2">
           서로를 도는
           <br />
           두 개의 행성
         </h2>
-        <p className="binary-lede">쌍성처럼 짝을 이루는 자매용 케이스. 둘이 하나씩 나눠 가져요.</p>
+        <p className="binary-lede">쌍성처럼 짝을 이루는 케이스. 둘이 하나씩 나눠 가져요.</p>
 
         <div className="binary-grid fade-in" ref={fadeRef}>
           {PAIRS.map((p) => (
@@ -34,7 +34,7 @@ export default function Binary() {
                   <ellipse cx="200" cy="100" rx={p.imgs.length === 1 ? 120 : 190} ry={p.imgs.length === 1 ? 44 : 60} />
                 </svg>
                 {p.imgs.map((src) => (
-                  <img key={src} src={src} alt={`${p.name} 자매 폰케이스`} loading="lazy" />
+                  <img key={src} src={src} alt={`${p.name} 폰케이스`} loading="lazy" />
                 ))}
               </div>
               <div className="binary-meta">

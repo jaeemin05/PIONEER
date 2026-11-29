@@ -15,7 +15,7 @@ export default function Footer() {
         <nav className="footer-links" aria-label="푸터 메뉴">
           <a href="#narrative">Story</a>
           <a href="#shop">The PLANET</a>
-          <a href="#binary">자매 세트</a>
+          <a href="#binary">Binary</a>
           <a href="#" onClick={(e) => { e.preventDefault(); open(); }}>Session</a>
           <a href="#">Instagram</a>
         </nav>
