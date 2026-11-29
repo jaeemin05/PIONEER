@@ -32,8 +32,8 @@ export default function EventConcept() {
         <div className="event-concept-visual fade-in" ref={imgFadeRef}>
           <div className="event-concept-img">
             <img
-              src="/plaque-reveal/origin-plaque.webp"
-              alt="PIONEER Origin PLANET 목업"
+              src="/shop/sister/sister-02.webp"
+              alt="PIONEER 폰케이스"
             />
           </div>
         </div>

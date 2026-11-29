@@ -3,12 +3,15 @@
 import { useFadeIn } from '@/hooks/useFadeIn';
 
 const GALLERY_IMAGES = [
-  '/shop/origin/org01.png',
-  '/shop/origin/org02.png',
-  '/shop/origin/org03.png',
-  '/shop/origin/org04.png',
-  '/shop/origin/org05.png',
-  '/shop/origin/org06.png',
+  '/shop/sister/sister-02.webp',
+  '/shop/sister/sister-05.webp',
+  '/shop/sister/sister-03.webp',
+  '/shop/sister/sister-06.webp',
+  '/shop/sister/sister-07.webp',
+  '/shop/sister/sister-08.webp',
+  '/shop/sister/sister-01.webp',
+  '/shop/sister/sister-04.webp',
+  '/shop/sister/sister-09.webp',
 ];
 
 // 자동으로 흘러가는 무한 슬라이드 — 목록을 두 번 이어 붙이고 CSS로 트랙을 -50%까지
@@ -33,7 +36,7 @@ export default function EventGallery() {
               <img
                 key={i}
                 src={src}
-                alt={isCopy ? '' : 'PIONEER Origin PLANET 제작 사례'}
+                alt={isCopy ? '' : 'PIONEER 폰케이스'}
                 aria-hidden={isCopy || undefined}
                 className="event-gallery-img"
               />
