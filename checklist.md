@@ -71,3 +71,4 @@
 - [x] 홈 스타일 `app/home.css`로 분리, globals.css의 홈 전용 규칙 삭제 (공유: .section/.section-label/.btn-filled/.btn-outline/footer 기본값 유지)
 - [x] Playwright 확인: 데스크톱 1280 / 모바일 390 (가로 넘침 없음, 탭·스토리 이동 수치 확인), /suneung 영향 없음
 - [ ] 미리보기 확인 후 main 머지
+- [x] /event·/suneung과 신청 폼도 홈과 같은 디자인 언어로 (행성 지평선 히어로, 평평한 바탕 + 빛 선, 글씨, 각진 입력칸·버튼)

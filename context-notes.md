@@ -76,3 +76,5 @@ public/
 - 히어로 사진: Hero3D가 사진을 원본 밝기로 그려서 시안보다 훨씬 밝았음 → `.hero-shade` 상단 0.7까지 어둡게.
 - 모바일 가로 넘침: We Made 케이스 뒤 440px 빛 번짐이 390 폭을 넘음 → `#plaque-reveal { overflow: hidden }`.
 - 새 이미지: `public/plaque-reveal/origin-plaque.webp`(86KB, 기존 3.2MB PNG 대신 홈에서 사용. PNG는 EventConcept가 계속 씀).
+- 이벤트 페이지(2026-11-30): 섹션 그라데이션 체인 → 홈처럼 평평한 `--c-1` + 섹션 사이 빛 선. 히어로 행성 테두리는 히어로 '아래쪽' 기준(`bottom: calc(-900px + 445px)`)으로 고정 — 위쪽 기준이면 제목 줄 수에 따라 테두리가 프로모 카드 제목을 가로지름. 390px에서 h1 2줄·테두리가 카드 위 17px 지점 확인.
+- 신청 시트: ODD 레퍼런스의 둥근 모서리(14~24px) → 시안처럼 4px(입력칸)/2px(제출 버튼). EventConcept 이미지도 3.2MB PNG → 86KB webp.

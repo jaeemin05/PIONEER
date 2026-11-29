@@ -9,6 +9,14 @@ export default function EventHero() {
 
   return (
     <section id="event-hero">
+      {/* 홈 히어로와 같은 '행성 지평선' — 프로모 카드 뒤로 테두리 빛이 지나감 */}
+      <svg className="event-hero-orbits" viewBox="0 0 480 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <ellipse cx="240" cy="980" rx="330" ry="560" />
+        <ellipse cx="240" cy="980" rx="420" ry="660" />
+        <circle cx="52" cy="560" r="2.5" />
+        <circle cx="430" cy="470" r="2" />
+      </svg>
+      <div className="event-hero-planet" aria-hidden="true" />
       <a href="/" className="event-logo">
         PIONEER
       </a>
