@@ -14,7 +14,7 @@ export default function EventHero() {
       </a>
       <div className="event-tag">Origin Session Preview</div>
       <h1 className="event-h1">
-        나만의 <span style={{ color: "var(--pink)" }}>행성</span>을
+        나만의 <span className="accent-grad-text">행성</span>을
         <br />단 하나뿐인 PLANET으로
       </h1>
       <p className="event-sub">

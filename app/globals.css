@@ -1,31 +1,38 @@
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            /* 라이트 테마 — 라벤더 톤 램프(#F4EEFF → #DCD6F7 → #A6B1E1 → #424874).
-               밝은 3색은 섹션 배경(섹션별 그라데이션 체인), 가장 짙은 #424874는 포인트/버튼과
-               푸터 바닥색. 본문 글자는 같은 계열의 더 짙은 인디고 #23263F.
-               --green은 이름만 남은 '주 포인트 컬러'(Signal/라벨/선) — 지금 값은 인디고.
-               --pink는 Origin 구분용 베리 #A8234F. */
-            --c-1: #F4EEFF;          /* 라벤더 화이트 */
-            --c-2: #DCD6F7;          /* 라벤더 */
-            --c-3: #A6B1E1;          /* 페리윙클 */
-            --c-4: #424874;          /* 인디고 — 포인트·푸터 */
+            /* 다크 테마(2026-11-30) — 거의 검은 남색 바탕 + 흰 글씨 + 보라→파랑 키 컬러.
+               --c-1~3은 섹션 배경 램프(어두움 → 살짝 인디고 기운), 섹션 그라데이션 체인이 그대로 씀.
+               키 컬러는 면을 칠하기보다 빛·선택 상태·강조 단어에만 씀.
+               --green은 이름만 남은 '주 포인트 컬러'(라벨/선/선택) — 지금 값은 보라 #B48CFF.
+               --pink는 Origin 구분용 핑크. 밝은 채움(흰 버튼·보라·핑크) 위 글자는 --on-accent. */
+            --c-1: #06070D;          /* 바탕 */
+            --c-2: #0B0E1C;          /* 바탕 2 — 카드·모달·시트 */
+            --c-3: #121633;          /* 인디고 기운 바탕 — 섹션 리듬용 */
+            --c-4: #1B2050;          /* 가장 짙은 인디고 포인트 면 */
             --bg-top: var(--c-1);
-            --bg-bottom: var(--c-3);
+            --bg-bottom: var(--c-2);
             --bg-gradient: linear-gradient(180deg, var(--bg-top) 0%, var(--c-2) 50%, var(--bg-bottom) 100%);
-            --ink-rgb: 35,38,63;
-            --fg: #23263F;           /* 본문/제목 글자 */
-            --cream: #3A3F63;
-            --navy: #23263F;         /* 배경색이 아니라 '진한 잉크' — btn-filled 배경 등 */
-            --green: #424874;
-            --green-rgb: 66,72,116;
-            --pink: #A8234F;
-            --pink-rgb: 168,35,79;
-            --gray: #3F4560;
-            --white: #FFFFFF;        /* 사진·포인트 컬러 채움 위의 글자에만 사용 */
+            --ink-rgb: 245,246,250;
+            --fg: #F5F6FA;           /* 본문/제목 글자 */
+            --cream: #C9CCE6;
+            --navy: var(--fg);       /* 예전 '진한 잉크' 자리 — 지금은 흰 채움 버튼 */
+            --green: #B48CFF;        /* 키 컬러 1 (보라) */
+            --green-rgb: 180,140,255;
+            --accent-2: #4FA3FF;     /* 키 컬러 2 (파랑) */
+            --accent-2-rgb: 79,163,255;
+            --accent-grad: linear-gradient(100deg, var(--green), var(--accent-2));
+            --pink: #FF8FB4;
+            --pink-rgb: 255,143,180;
+            --gray: #A9AECB;
+            --white: #FFFFFF;        /* 사진 위 글자에만 사용 */
+            --on-accent: #07080F;    /* 흰 버튼·보라·핑크 채움 위 글자 */
+            --surface: rgba(255,255,255,0.04); /* 입력칸·칩 바탕 */
+            --line: rgba(255,255,255,0.14);    /* 입력칸 테두리·궤도선 */
             --mono: 'Space Mono', monospace;
-            --text-dim: rgba(35,38,63,0.74); /* #F4EEFF 대비 약 8:1, #A6B1E1에서도 AA 통과 */
-            --warn: #C2410C; /* 폼 필수 입력 경고 전용 색상 — green/pink와 의미 충돌 방지 */
+            --text-dim: rgba(245,246,250,0.66);   /* #06070D 위 약 9:1 */
+            --text-faint: rgba(245,246,250,0.48); /* 보조 라벨 — 약 5:1 */
+            --warn: #FB923C; /* 폼 필수 입력 경고 전용 색상 — green/pink와 의미 충돌 방지 */
             --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* 등장/퇴장용 강한 ease-out */
             --ease-pop: cubic-bezier(0.22, 1, 0.36, 1); /* 모달/팝업 팝인용 곡선 */
         }
@@ -85,10 +92,10 @@
             transition: background 0.4s ease, backdrop-filter 0.4s ease;
         }
         header.scrolled {
-            background: rgba(244,238,255,0.88); /* 라벤더 화이트 유리 */
+            background: rgba(6,7,13,0.78); /* 어두운 유리 */
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            box-shadow: 0 1px 0 rgba(35,38,63,0.08);
+            box-shadow: 0 1px 0 rgba(255,255,255,0.06);
         }
         /* 스크롤 전(히어로 사진 위)에는 흰 글자, 스크롤 후(크림 배경)에는 잉크 글자 */
         header:not(.scrolled) .header-logo,
@@ -115,7 +122,7 @@
         nav a:hover { color: var(--fg); }
         .nav-cta {
             background: var(--pink) !important;
-            color: var(--white) !important;
+            color: var(--on-accent) !important;
             padding: 11px 22px;
             opacity: 1 !important;
             transition: opacity 0.2s, transform 0.12s var(--ease-out) !important;
@@ -127,7 +134,7 @@
         /* HERO */
         #hero {
             height: 100vh;
-            background: var(--navy);
+            background: var(--c-1);
             position: relative;
             display: flex;
             align-items: center;
@@ -160,7 +167,7 @@
             color: var(--green);
             font-size: clamp(14px, 2.5vw, 32px);
             margin: 8px 0 22px;
-            color: #B4FF00; /* 어두운 히어로 사진 위라 네온 그린 유지 */
+            color: var(--green);
         }
         .hero-tagline {
             font-family: var(--mono);
@@ -575,7 +582,7 @@
             font-family: 'Space Grotesk', sans-serif;
             font-size: 60vw;
             font-weight: 700;
-            color: rgba(var(--ink-rgb),0.03);
+            color: rgba(var(--ink-rgb),0.015); /* 다크에선 흰 원판으로 도드라져서 더 옅게 */
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
@@ -616,7 +623,7 @@
         .btn-primary {
             display: inline-block;
             background: var(--green);
-            color: var(--white);
+            color: var(--on-accent);
             font-family: var(--mono);
             font-size: 10px;
             letter-spacing: 0.22em;
@@ -684,8 +691,8 @@
             display: inline-block;
             border: none;
             cursor: pointer;
-            background: var(--navy);
-            color: var(--white);
+            background: var(--fg);
+            color: var(--on-accent);
             font-family: var(--mono);
             font-size: 9px;
             letter-spacing: 0.2em;
@@ -694,7 +701,7 @@
             text-decoration: none;
             transition: background 0.2s, color 0.2s, transform 0.12s var(--ease-out);
         }
-        .btn-filled:hover { background: var(--green); color: var(--white); }
+        .btn-filled:hover { background: var(--green); color: var(--on-accent); }
         .btn-filled:active { transform: scale(0.97); }
         .btn-outline {
             display: inline-block;
@@ -711,7 +718,7 @@
             transition: background 0.2s, color 0.2s, transform 0.12s var(--ease-out);
         }
         .btn-outline:active { transform: scale(0.97); }
-        .btn-outline:hover { background: var(--fg); color: var(--white); }
+        .btn-outline:hover { background: var(--fg); color: var(--on-accent); }
 
 
         /* LINEUP HEADER */
@@ -729,7 +736,7 @@
             font-size: 8px;
             letter-spacing: 0.28em;
             text-transform: uppercase;
-            color: var(--white);
+            color: var(--on-accent);
             background: var(--green);
             padding: 5px 12px;
             white-space: nowrap;
@@ -766,16 +773,16 @@
         }
         .btn-outline.lineup-btn:hover {
             background: var(--green);
-            color: var(--white);
+            color: var(--on-accent);
         }
         /* ORIGIN — 핑크 필드 */
         .btn-filled.lineup-btn {
             background: var(--pink);
-            color: var(--white); /* 깊은 핑크 위 흰 글자 약 7:1 */
+            color: var(--on-accent);
         }
         .btn-filled.lineup-btn:hover {
             background: var(--green);
-            color: var(--white);
+            color: var(--on-accent);
         }
         .lineup-divider {
             margin: 56px 0 0;
@@ -794,7 +801,7 @@
             position: fixed;
             inset: 0;
             z-index: 550;
-            background: rgba(35,38,63,0.45);
+            background: rgba(2,3,8,0.6);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
             display: flex;
@@ -804,9 +811,9 @@
         }
         .event-popup-card {
             position: relative;
-            background: #FAFBFA;
+            background: var(--c-2);
             border: 1px solid rgba(var(--green-rgb),0.25);
-            box-shadow: 0 20px 60px rgba(35,38,63,0.18);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
             width: 100%;
             max-width: 380px;
             padding: 40px 32px 32px;
@@ -833,7 +840,7 @@
             display: inline-block;
             position: relative;
             background: var(--green);
-            color: var(--white);
+            color: var(--on-accent);
             font-family: var(--mono);
             font-size: 10px;
             font-weight: 700;
@@ -879,7 +886,7 @@
             display: block;
             width: 100%;
             background: var(--green);
-            color: var(--white);
+            color: var(--on-accent);
             font-family: var(--mono);
             font-size: 11px;
             letter-spacing: 0.2em;
@@ -915,7 +922,7 @@
             position: fixed;
             inset: 0;
             z-index: 500;
-            background: rgba(35,38,63,0.5);
+            background: rgba(2,3,8,0.6);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             align-items: center;
@@ -926,7 +933,7 @@
             display: flex;
         }
         .modal {
-            background: #FAFBFA;
+            background: var(--c-2);
             border: 1px solid rgba(var(--ink-rgb),0.08);
             width: 100%;
             max-width: 560px;
@@ -944,7 +951,7 @@
             position: absolute;
             top: 14px; right: 14px;
             z-index: 1;
-            background: rgba(35,38,63,0.06);
+            background: rgba(var(--ink-rgb),0.06);
             border: none;
             font-family: var(--mono);
             font-size: 11px;
@@ -954,7 +961,7 @@
             transition: color 0.2s, background 0.2s;
             padding: 6px 10px;
         }
-        .modal-close:hover { color: var(--fg); background: rgba(35,38,63,0.12); }
+        .modal-close:hover { color: var(--fg); background: rgba(var(--ink-rgb),0.12); }
         .modal-eyebrow {
             font-family: var(--mono);
             font-size: 9px;
@@ -1008,8 +1015,8 @@
         .form-select:focus,
         .form-textarea:focus { border-color: var(--green); }
         .form-textarea { resize: none; min-height: 80px; line-height: 1.6; }
-        .form-select { cursor: pointer; background: #FAFBFA; color: var(--fg); }
-        .form-select option { background: #FAFBFA; color: var(--fg); }
+        .form-select { cursor: pointer; background: var(--c-2); color: var(--fg); }
+        .form-select option { background: var(--c-2); color: var(--fg); }
         .modal-note {
             font-size: 11px;
             color: var(--gray);
@@ -1033,7 +1040,7 @@
             transition: background 0.2s, transform 0.12s var(--ease-out);
             width: 100%;
         }
-        .modal-submit:hover { background: var(--green); color: var(--white); }
+        .modal-submit:hover { background: var(--green); color: var(--on-accent); }
         .modal-submit:active { transform: scale(0.98); }
         /* 딥블루 버전은 ODD 라이트 테마로 교체됨 — 아래 EVENT APPLY SHEET 섹션 참고 */
 
@@ -1202,7 +1209,7 @@
            어두운 배경 가운데에 480px 카드가 그림자와 함께 떠 있고, 실제 폰
            화면(≤480px)에서는 카드가 화면 전체를 그대로 채움. */
         #event-page {
-            background: linear-gradient(180deg, #CFC8F2 0%, #8F9BD3 100%); /* 데스크톱에서 카드보다 한 톤 깊은 라벤더 */
+            background: linear-gradient(180deg, #030408 0%, var(--c-1) 100%); /* 데스크톱에서 카드보다 한 톤 더 어둡게 */
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -1214,7 +1221,7 @@
             background: var(--bg-gradient);
             position: relative;
             overflow-x: hidden;
-            box-shadow: 0 0 60px rgba(35,38,63,0.18);
+            box-shadow: 0 0 80px rgba(var(--green-rgb),0.12);
         }
         /* 별이 카드 전체에 고르게 깔리도록, 섹션마다 따로 칠하던 불투명
            navy 배경은 투명하게 비워서 .event-app의 별 배경이 비쳐 보이게 함 */
@@ -1328,14 +1335,14 @@
             position: relative;
             isolation: isolate;
             overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.7);
-            background: linear-gradient(135deg, rgba(255,255,255,0.62), rgba(255,255,255,0.32));
+            border: 1px solid var(--line);
+            background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
             backdrop-filter: blur(18px) saturate(140%);
             -webkit-backdrop-filter: blur(18px) saturate(140%);
             box-shadow:
                 inset 0 1px 0 rgba(255,255,255,0.22),
                 inset 0 -1px 0 rgba(255,255,255,0.05),
-                0 20px 50px rgba(35,38,63,0.12);
+                0 20px 50px rgba(0,0,0,0.45);
         }
         .event-promo-card::before {
             content: '';
@@ -1347,7 +1354,7 @@
         }
         @media (prefers-reduced-transparency: reduce) {
             .event-promo-card {
-                background: rgba(250,251,250,0.96);
+                background: var(--c-2);
                 backdrop-filter: none;
                 -webkit-backdrop-filter: none;
             }
@@ -1620,7 +1627,7 @@
         .event-chip.active {
             background: var(--pink);
             border-color: var(--pink);
-            color: var(--white);
+            color: var(--on-accent);
             transform: scale(1.06);
         }
         .event-chip:active { transform: scale(0.95); }
@@ -1694,8 +1701,8 @@
         .event-cta {
             position: relative;
             overflow: hidden;
-            background: var(--c-4);
-            color: var(--white);
+            background: var(--fg);
+            color: var(--on-accent);
             font-size: 19px;
             font-weight: 700;
             letter-spacing: 0.02em;
@@ -1713,16 +1720,16 @@
             left: 0;
             width: 40%;
             height: 100%;
-            background: linear-gradient(120deg, transparent, rgba(var(--ink-rgb),0.22), transparent);
+            background: linear-gradient(120deg, transparent, rgba(var(--green-rgb),0.35), transparent);
             animation: eventCtaShine 3.2s ease-in-out infinite;
         }
         .event-cta:hover { animation-play-state: paused; }
-        .event-cta:hover { background: #555C92; color: var(--white); }
+        .event-cta:hover { background: var(--green); color: var(--on-accent); }
         #event-hero .event-cta {
-            background: var(--c-4);
+            background: var(--fg);
             font-weight: 800;
-            text-shadow: 0 1px 2px rgba(0,0,0,0.35);
-            box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb),0.22), 0 8px 24px rgba(66,72,116,0.40);
+            text-shadow: none;
+            box-shadow: 0 8px 32px rgba(var(--green-rgb),0.45);
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1742,7 +1749,7 @@
             box-sizing: border-box;
             z-index: 90;
             padding: 14px 24px;
-            background: rgba(244,238,255,0.92); /* 라벤더 화이트 유리 */
+            background: rgba(6,7,13,0.85); /* 어두운 유리 */
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border-top: 1px solid rgba(var(--ink-rgb),0.08);
@@ -1879,9 +1886,9 @@
             margin-top: 6px;
             max-height: 260px;
             overflow-y: auto;
-            background: #fff;
+            background: var(--c-2);
             border: 1px solid rgba(var(--green-rgb),0.25);
-            box-shadow: 0 16px 40px rgba(35,38,63,0.15);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.5);
             padding: 6px 0;
             animation: event-select-in 0.2s var(--ease-out);
         }
@@ -1959,7 +1966,7 @@
             display: flex;
             align-items: flex-end;
             justify-content: center;
-            background: rgba(35,38,63,0.35);
+            background: rgba(2,3,8,0.6);
             backdrop-filter: blur(8px);
             animation: event-sheet-fade 0.2s ease;
         }
@@ -1970,7 +1977,7 @@
             height: 100vh;
             height: 100dvh;
             overflow-y: auto;
-            background: #fafbfa;
+            background: var(--c-2);
             border: none;
             border-bottom: none;
             border-radius: 24px 24px 0 0;
@@ -1985,17 +1992,18 @@
             width: 34px;
             height: 34px;
             border-radius: 50%;
-            background: rgba(56,63,69,0.06);
-            border: 1px solid rgba(56,63,69,0.15);
-            color: #70787f;
+            background: var(--c-3); /* 스크롤 중 칩 위에 겹쳐도 비치지 않게 불투명 */
+            border: 1px solid rgba(var(--ink-rgb),0.15);
+            color: var(--text-dim);
             font-size: 14px;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             transition: color 0.2s, background 0.2s;
         }
-        .event-sheet-close:hover { color: #262b2f; background: rgba(56,63,69,0.12); }
+        .event-sheet-close:hover { color: var(--fg); background: rgba(var(--ink-rgb),0.12); }
         .event-apply-body { padding: 8px 0 0; }
+        .event-sheet input[type="checkbox"] { accent-color: var(--green); }
         @keyframes event-sheet-up {
             from { transform: translateY(30px); opacity: 0; }
             to { transform: translateY(0); opacity: 1; }
@@ -2007,23 +2015,23 @@
         @media (prefers-reduced-motion: reduce) {
             .event-sheet-overlay, .event-sheet { animation: none; }
         }
-        /* ODD NC(odd-nc.vercel.app) 신청 폼 레퍼런스 — 시트 안에서만 라이트 테마로 전환.
+        /* ODD NC(odd-nc.vercel.app) 신청 폼 레퍼런스 — 다크 테마 토큰으로 맞춘 버전(2026-11-30).
            .form-input/.form-label/.modal-* 는 사이트 전역 세션 모달(SessionModal)과 공유하는
            클래스라 .event-sheet로 꼭 스코프해서 다른 곳(Header/Shop/Destination/Footer 모달)엔
-           영향 없게 함. 글씨 크기 확대는 이 라이트 테마 값에 이미 반영됨. */
-        .event-sheet .modal-eyebrow { color: #9aa3ab; font-size: 11px; }
-        .event-sheet .modal-title { color: #262b2f; }
-        .event-sheet .modal-sub { color: #70787f; font-weight: 400; font-size: 16px; }
+           영향 없게 함. 글씨 크기 확대는 이 값에 이미 반영됨. */
+        .event-sheet .modal-eyebrow { color: var(--text-faint); font-size: 11px; }
+        .event-sheet .modal-title { color: var(--fg); }
+        .event-sheet .modal-sub { color: var(--text-dim); font-weight: 400; font-size: 16px; }
         .event-sheet .modal-note {
-            color: #70787f;
+            color: var(--text-dim);
             font-size: 13px;
-            border-top-color: rgba(56,63,69,0.12);
+            border-top-color: rgba(var(--ink-rgb),0.12);
         }
         .event-sheet .form-label {
             font-family: 'Noto Sans KR', sans-serif;
             text-transform: none;
             letter-spacing: normal;
-            color: #262b2f;
+            color: var(--fg);
             font-weight: 700;
             font-size: 15px;
         }
@@ -2032,63 +2040,63 @@
             margin-left: 6px;
             font-size: 12px;
             font-weight: 400;
-            color: #8a9096;
+            color: var(--text-faint);
         }
         .event-sheet .form-input,
         .event-sheet .form-select,
         .event-sheet .form-textarea {
-            color: #262b2f;
-            background: #fff;
-            border: 1.5px solid #d2e9e5;
-            border-bottom: 1.5px solid #d2e9e5;
+            color: var(--fg);
+            background: var(--surface);
+            border: 1.5px solid var(--line);
+            border-bottom: 1.5px solid var(--line);
             border-radius: 14px;
             padding: 14px 16px;
         }
         .event-sheet .form-input::placeholder,
-        .event-sheet .form-textarea::placeholder { color: #9aa3ab; }
+        .event-sheet .form-textarea::placeholder { color: var(--text-faint); }
         .event-sheet .form-input:focus,
         .event-sheet .form-select:focus,
-        .event-sheet .form-textarea:focus { border-color: #383f45; }
-        .event-sheet .form-select { background: #fff; color: #262b2f; }
-        .event-sheet .form-select option { background: #fff; color: #262b2f; }
+        .event-sheet .form-textarea:focus { border-color: var(--green); }
+        .event-sheet .form-select { background: var(--surface); color: var(--fg); }
+        .event-sheet .form-select option { background: var(--surface); color: var(--fg); }
         .event-sheet .event-mini-note,
-        .event-sheet .event-match-hit { color: #9aa3ab; font-size: 13px; }
-        .event-sheet .event-chip-counter { color: #70787f; font-weight: 600; }
+        .event-sheet .event-match-hit { color: var(--text-faint); font-size: 13px; }
+        .event-sheet .event-chip-counter { color: var(--text-dim); font-weight: 600; }
         .event-chip {
-            background: #fff;
-            border: 1.5px solid #d2e9e5;
-            color: #262b2f;
+            background: var(--surface);
+            border: 1.5px solid var(--line);
+            color: var(--fg);
         }
         .event-chip.active {
-            background: #383f45;
-            border-color: #383f45;
-            color: #fff;
+            background: var(--accent-grad);
+            border-color: transparent;
+            color: var(--on-accent);
         }
         .event-select-trigger {
-            background: #fff;
-            border: 1.5px solid #d2e9e5;
-            border-bottom: 1.5px solid #d2e9e5;
+            background: var(--surface);
+            border: 1.5px solid var(--line);
+            border-bottom: 1.5px solid var(--line);
             border-radius: 14px;
             padding: 14px 32px 14px 16px;
-            color: #262b2f;
+            color: var(--fg);
         }
-        .event-select-trigger::after { right: 16px; border-color: #383f45; }
+        .event-select-trigger::after { right: 16px; border-color: var(--text-dim); }
         .event-select-trigger.invalid { border-color: var(--warn); }
-        .event-select-placeholder { color: #9aa3ab; }
+        .event-select-placeholder { color: var(--text-faint); }
         .event-select-list {
-            background: #fff;
-            border: 1.5px solid #d2e9e5;
-            box-shadow: 0 16px 40px rgba(56,63,69,0.15);
+            background: var(--surface);
+            border: 1.5px solid var(--line);
+            box-shadow: 0 16px 40px rgba(var(--ink-rgb),0.15);
         }
-        .event-select-option { color: #262b2f; }
-        .event-select-option:hover { background: rgba(56,63,69,0.05); }
-        .event-select-option.active { color: #383f45; font-weight: 700; }
+        .event-select-option { color: var(--fg); }
+        .event-select-option:hover { background: rgba(var(--ink-rgb),0.05); }
+        .event-select-option.active { color: var(--green); font-weight: 700; }
         .event-match-preview {
-            color: #262b2f;
-            border: 1px solid #d2e9e5;
-            background: #eef8f6;
+            color: var(--fg);
+            border: 1px solid var(--line);
+            background: rgba(var(--green-rgb),0.08);
         }
-        .event-agree { color: #70787f; font-size: 15px; }
+        .event-agree { color: var(--text-dim); font-size: 15px; }
         .event-agree-note {
             display: inline-block;
             margin-top: 6px;
@@ -2096,7 +2104,7 @@
             font-style: italic;
             font-size: 11px;
             letter-spacing: 0.02em;
-            color: #3a8f7e;
+            color: var(--green);
         }
         /* 개인정보 동의서 접기/펼치기 */
         .event-consent-toggle {
@@ -2106,31 +2114,31 @@
             width: 100%;
             margin-top: 4px;
             padding: 12px 16px;
-            background: #fff;
-            border: 1px solid #d2e9e5;
+            background: var(--surface);
+            border: 1px solid var(--line);
             border-radius: 14px;
-            color: #262b2f;
+            color: var(--fg);
             font-family: 'Noto Sans KR', sans-serif;
             font-size: 14px;
             font-weight: 600;
             text-align: left;
             cursor: pointer;
         }
-        .event-consent-chevron { transition: transform 0.2s ease; color: #70787f; }
+        .event-consent-chevron { transition: transform 0.2s ease; color: var(--text-dim); }
         .event-consent-chevron[data-open="true"] { transform: rotate(180deg); }
         .event-consent {
-            border: 1px solid #d2e9e5;
-            background: #f3f9f8;
-            color: #70787f;
+            border: 1px solid var(--line);
+            background: rgba(var(--green-rgb),0.06);
+            color: var(--text-dim);
             font-size: 14px;
         }
-        .event-consent-title { color: #262b2f; font-size: 15px; }
-        .event-consent-list dt { color: #3a8f7e; font-size: 12px; }
-        .event-consent-list dd { color: #70787f; }
+        .event-consent-title { color: var(--fg); font-size: 15px; }
+        .event-consent-list dt { color: var(--green); font-size: 12px; }
+        .event-consent-list dd { color: var(--text-dim); }
         .event-apply-body .modal-submit {
-            background: #383f45;
+            background: var(--fg);
             border-color: transparent;
-            color: #fafbfa;
+            color: var(--on-accent);
             font-family: 'Noto Sans KR', sans-serif;
             font-size: 14.5px;
             font-weight: 700;
@@ -2139,7 +2147,7 @@
             border-radius: 16px;
             padding: 16px;
         }
-        .event-apply-body .modal-submit:hover { background: #262b2f; color: #fafbfa; }
+        .event-apply-body .modal-submit:hover { background: var(--green); color: var(--on-accent); }
         /* 리뷰 이미지: 그리드가 화면에 들어오면(.visible) 칸마다 순서대로 아래에서 열림 */
         .event-reviews-grid.visible .event-review-img {
             animation: event-review-reveal 0.9s var(--ease-out) both;
@@ -2154,55 +2162,109 @@
             .event-reviews-grid.visible .event-review-img { animation: none; }
         }
 
+        /* ==================== BINARY (자매 세트) ==================== */
+        /* 두 케이스를 살짝 기울여 겹치고, 뒤에 키 컬러 빛 + 얇은 궤도선 — 쌍성 모티프 */
+        .binary-h2 {
+            font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif;
+            font-size: clamp(32px, 4.5vw, 60px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+        .binary-lede { color: var(--text-dim); margin: 18px 0 56px; font-size: 15px; line-height: 1.7; }
+        .binary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+        .binary-pair {
+            border: 1px solid rgba(var(--ink-rgb),0.08);
+            background: radial-gradient(70% 60% at 50% 45%, rgba(var(--green-rgb),0.16), transparent 70%), var(--c-2);
+        }
+        .binary-pair.solo { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+        .binary-stage { position: relative; height: 380px; display: flex; justify-content: center; align-items: center; }
+        .binary-stage::before {
+            content: '';
+            position: absolute;
+            left: 50%; top: 50%;
+            width: 300px; height: 300px;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            filter: blur(30px);
+            background: radial-gradient(circle, rgba(var(--green-rgb),0.30), rgba(var(--accent-2-rgb),0.12) 50%, transparent 72%);
+        }
+        .binary-orbit { position: absolute; left: 50%; top: 50%; width: 88%; transform: translate(-50%, -50%) rotate(-8deg); overflow: visible; }
+        .binary-orbit ellipse { fill: none; stroke: var(--line); stroke-width: 1; }
+        .binary-stage img {
+            position: relative;
+            height: 300px;
+            width: auto;
+            filter: drop-shadow(0 18px 30px rgba(0,0,0,0.55));
+            transition: transform 0.5s var(--ease-out);
+        }
+        .binary-stage img:nth-of-type(1):not(:only-of-type) { transform: translate(14px, -10px) rotate(-7deg); z-index: 1; }
+        .binary-stage img:nth-of-type(2) { transform: translate(-14px, 12px) rotate(6deg); z-index: 2; }
+        .binary-pair:hover img:nth-of-type(1):not(:only-of-type) { transform: translate(-6px, -14px) rotate(-10deg); }
+        .binary-pair:hover img:nth-of-type(2) { transform: translate(6px, 14px) rotate(9deg); }
+        .binary-meta { padding: 0 24px 24px; }
+        .binary-pair.solo .binary-meta { padding: 24px; }
+        .binary-meta span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-faint); }
+        .binary-meta h3 { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 6px 0 4px; }
+        .binary-meta p { color: var(--text-dim); font-size: 14px; }
+        @media (max-width: 768px) {
+            .binary-grid { grid-template-columns: 1fr; }
+            .binary-pair.solo { grid-template-columns: 1fr; }
+            .binary-stage { height: 320px; }
+            .binary-stage img { height: 250px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .binary-stage img { transition: none; }
+        }
+
         /* ==================== SECTION GRADIENTS ==================== */
         /* 섹션마다 위→아래 그라데이션. 각 섹션의 끝 색 = 다음 섹션의 시작 색이라 경계 없이
-           이어지고, 섹션마다 주도하는 톤이 달라 구분됨. 밝은 3색만 왕복:
-           1→2→3→2→1→2→3 (밝음↔페리윙클이 숨 쉬듯 오가는 리듬). 홈 히어로는 하단 페이드가 --c-1로 끝남.
-           푸터만 --c-4(인디고)로 바닥을 잡고, 안쪽 색 변수를 밝게 뒤집어 글자가 자동으로 밝아지게 함.
+           이어지고, 섹션마다 주도하는 톤이 달라 구분됨. 어두운 3색만 왕복:
+           1→2→3→2→1→2→3 (검정↔인디고 기운이 숨 쉬듯 오가는 리듬). 홈 히어로는 하단 페이드가 --c-1로 끝남.
+           푸터는 위쪽에 보라 빛 번짐 + 얇은 선으로 바닥을 구분.
            새 섹션을 끼우면 이 체인의 순서를 같이 맞출 것. */
         #opening                         { background-color: var(--c-1); background-image: linear-gradient(180deg, var(--c-1) 0%, var(--c-2) 100%); }
         #plaque-reveal,   #event-concept { background-color: var(--c-2); background-image: linear-gradient(180deg, var(--c-2) 0%, var(--c-3) 100%); }
         #heritage-teaser, #event-case    { background-color: var(--c-3); background-image: linear-gradient(180deg, var(--c-3) 0%, var(--c-2) 100%); }
         #narrative,       #event-mid-cta { background-color: var(--c-2); background-image: linear-gradient(180deg, var(--c-2) 0%, var(--c-1) 100%); }
         #shop,            #event-gallery { background-color: var(--c-1); background-image: linear-gradient(180deg, var(--c-1) 0%, var(--c-2) 100%); }
+        #binary                          { background-color: var(--c-2); background-image: radial-gradient(ellipse 80% 50% at 50% 50%, rgba(var(--green-rgb),0.06), transparent 70%); } /* shop 끝(2) → 2 유지, 빛으로만 구분 */
         #destination,     #event-reviews { background-color: var(--c-2); background-image: linear-gradient(180deg, var(--c-2) 0%, var(--c-3) 100%); }
         #system,          #event-faq     { background-color: var(--c-3); background-image: linear-gradient(180deg, var(--c-3) 0%, var(--c-2) 100%); }
         footer,           #event-footer  {
-            background-color: var(--c-4);
-            background-image: linear-gradient(180deg, var(--c-4) 0%, #353A60 100%);
-            /* 어두운 바닥 — 안쪽에서 쓰는 색 변수만 밝은 값으로 뒤집음 */
-            --fg: #F4EEFF;
-            --ink-rgb: 244,238,255;
-            --text-dim: rgba(244,238,255,0.74);
-            --green: #DCD6F7;
-            --gray: #B9C1E8;
+            background-color: var(--c-1);
+            background-image:
+                radial-gradient(ellipse 70% 60% at 50% 0%, rgba(var(--green-rgb),0.10), transparent 70%),
+                linear-gradient(180deg, var(--c-2) 0%, var(--c-1) 100%);
+            border-top: 1px solid rgba(var(--ink-rgb),0.08);
             color: var(--fg);
         }
-        /* 이벤트 히어로 — 푸터와 같은 인디고로 페이지 위아래를 감쌈(맨 위 #353A60은 푸터 맨 아래와
-           거울처럼 맞춤). 글자가 히어로 높이의 ~64%에서 끝나서 68%까지 인디고를 유지하고, 글자 없는
-           아래 구간에서 다음 섹션 시작 색(--c-2)으로 풀림. 푸터처럼 안쪽 색 변수를 밝게 뒤집음. */
+        /* 이벤트 히어로 — 레퍼런스의 '행성 지평선 빛'을 배경 그라데이션만으로: 위는 거의 검정,
+           아래쪽에 보라→파랑 빛이 번지고, 맨 끝은 다음 섹션 시작 색(--c-2)으로 이어짐. */
         #event-hero {
-            background-color: var(--c-4);
+            background-color: var(--c-1);
             background-image:
-                radial-gradient(ellipse 60% 45% at 25% 15%, rgba(220,214,247,0.14), transparent 60%),
-                radial-gradient(ellipse 55% 40% at 80% 50%, rgba(255,143,180,0.12), transparent 60%),
-                linear-gradient(180deg, #353A60 0%, var(--c-4) 45%, var(--c-4) 68%, var(--c-2) 100%);
-            --fg: #F4EEFF;
-            --ink-rgb: 244,238,255;
-            --text-dim: rgba(244,238,255,0.78);
-            --green: #DCD6F7;
-            --gray: #B9C1E8;
-            --pink: #FF8FB4;          /* 인디고 위에서 읽히는 밝은 핑크 */
+                radial-gradient(ellipse 90% 38% at 50% 100%, rgba(var(--green-rgb),0.28), transparent 70%),
+                radial-gradient(ellipse 60% 30% at 85% 85%, rgba(var(--accent-2-rgb),0.20), transparent 70%),
+                radial-gradient(ellipse 50% 30% at 15% 10%, rgba(var(--accent-2-rgb),0.10), transparent 70%),
+                linear-gradient(180deg, #030408 0%, var(--c-1) 60%, var(--c-2) 100%);
             color: var(--fg);
         }
 
         /* ==================== PHONE CASE SHADOW ==================== */
         /* 케이스 이미지는 투명 배경 PNG라 box-shadow(사각형) 대신 drop-shadow로 케이스 실루엣을 따라감.
-           검정 대신 팔레트 인디고로 물들인 2겹 그림자: 바로 아래 짧고 진한 접지 그림자 +
-           넓고 옅은 확산 그림자 — 라벤더 배경 위에 살짝 떠 있는 느낌. */
-        :root { --case-shadow: drop-shadow(0 2px 3px rgba(35,38,63,0.20)) drop-shadow(0 16px 24px rgba(66,72,116,0.30)); }
+           어두운 바탕에선 그림자가 안 보여서 2겹: 아래쪽 검은 접지 그림자 + 키 컬러 빛 번짐. */
+        :root { --case-shadow: drop-shadow(0 18px 28px rgba(0,0,0,0.55)) drop-shadow(0 0 36px rgba(var(--green-rgb),0.30)); }
         .shop-img img,
         .plaque-reveal-img img,
         .event-concept-img img,
         .event-gallery-img,
         .event-review-img:not(.event-review-teaser) img { filter: var(--case-shadow); }
+
+        /* 보라→파랑 강조 글자 — 레퍼런스의 'AI' 글자처럼 핵심 단어 하나에만 */
+        .accent-grad-text {
+            background: var(--accent-grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }

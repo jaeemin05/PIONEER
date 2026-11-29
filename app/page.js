@@ -6,6 +6,7 @@ import PlaqueReveal from '@/components/PlaqueReveal';
 import HeritageTeaser from '@/components/HeritageTeaser';
 import Narrative from '@/components/Narrative';
 import Shop from '@/components/Shop';
+import Binary from '@/components/Binary';
 import Destination from '@/components/Destination';
 import SystemSection from '@/components/SystemSection';
 import Footer from '@/components/Footer';
@@ -23,6 +24,7 @@ export default function Home() {
       <HeritageTeaser />
       <Narrative />
       <Shop />
+      <Binary />
       <Destination />
       <SystemSection />
       <Footer />

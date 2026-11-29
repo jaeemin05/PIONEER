@@ -48,9 +48,9 @@ Hero, Plaque Reveal, Heritage(spacecraft/plaque), Narrative 6개, Shop Signal 9�
 
 ## 컨벤션
 - 화면에 보이는 카피는 한국어, 클래스명/id/영어 라벨(SIGNAL, ORIGIN 등)은 영어 유지.
-- **라이트 테마(2026-10-27 전환)**: 라벤더 톤 램프 `--c-1`(#F4EEFF)·`--c-2`(#DCD6F7)·`--c-3`(#A6B1E1)·`--c-4`(#424874). 밝은 3색은 섹션 배경 — 섹션마다 위→아래 그라데이션을 주되 각 섹션의 끝 색 = 다음 섹션의 시작 색이라 경계 없이 이어짐(globals.css 맨 아래 SECTION GRADIENTS, 홈/이벤트 섹션 id별 지정). `--c-4`는 포인트·CTA·푸터 바닥색이고, 푸터는 안쪽 색 변수(`--fg`/`--ink-rgb`/`--text-dim` 등)를 밝게 재정의해서 글자가 자동으로 밝아짐. 새 섹션을 끼우면 체인 순서를 같이 맞출 것. `body`의 `--bg-gradient`는 섹션 밖(admin 등) 폴백.
-- 색상/폰트는 `app/globals.css`의 `:root` CSS 변수로 통일 관리: `--fg`(본문/제목 잉크 #23263F), `--navy`(배경이 아니라 진한 잉크 — `btn-filled` 배경 등), `--green`(이름만 그린 — 현재 값은 인디고 #424874, Signal/라벨/선 등 주 포인트), `--pink`(#A8234F, Origin/CTA 강조), `--gray`, `--text-dim`(본문 보조 텍스트, WCAG AA 대비 확보용), `--warn`(폼 에러 전용), `--white`(**사진·포인트 컬러 채움 위 글자에만**). 반투명 선/배경은 `rgba(var(--ink-rgb), a)`, 포인트 틴트는 `rgba(var(--green-rgb)/--pink-rgb, a)`.
-- 홈 히어로는 어두운 우주 사진이라 예외: 사진 위 로고/태그라인/스크롤 전 헤더는 흰 글자, 히어로 하단은 크림으로 페이드. 헤더는 스크롤 후 크림 유리 + 잉크 글자.
+- **다크 테마(2026-11-30 전환, 라벤더 라이트 테마 대체)**: 거의 검은 남색 바탕 + 흰 글씨 + 보라→파랑 키 컬러. 섹션 배경 램프 `--c-1`(#06070D)·`--c-2`(#0B0E1C)·`--c-3`(#121633), `--c-4`(#1B2050)는 짙은 인디고 포인트 면. 섹션마다 위→아래 그라데이션을 주되 각 섹션의 끝 색 = 다음 섹션의 시작 색이라 경계 없이 이어짐(globals.css 맨 아래 SECTION GRADIENTS, 홈/이벤트 섹션 id별 지정). 새 섹션을 끼우면 체인 순서를 같이 맞출 것. `body`의 `--bg-gradient`는 섹션 밖(admin 등) 폴백. 키 컬러는 면을 칠하기보다 빛 번짐·선택 상태·강조 단어(`.accent-grad-text`)에만 쓰는 게 원칙. 결정 과정은 비교 시안 https://claude.ai/artifact/BXNYKcdRezwJ946Rfv9VNH 참고.
+- 색상/폰트는 `app/globals.css`의 `:root` CSS 변수로 통일 관리: `--fg`(본문/제목 #F5F6FA), `--navy`(예전 '진한 잉크' 자리 — 지금은 `--fg`와 같음, 흰 채움 버튼), `--green`(이름만 그린 — 현재 값은 키 컬러 1 보라 #B48CFF, 라벨/선/선택), `--accent-2`(키 컬러 2 파랑 #4FA3FF), `--accent-grad`(보라→파랑), `--pink`(#FF8FB4, Origin 구분), `--gray`, `--text-dim`/`--text-faint`(보조 텍스트), `--surface`/`--line`(입력칸 바탕·테두리), `--warn`(폼 에러 전용), `--on-accent`(#07080F — **흰 버튼·보라·핑크 같은 밝은 채움 위 글자**), `--white`(**사진 위 글자에만**). 반투명 선/배경은 `rgba(var(--ink-rgb), a)`(ink = 흰색), 포인트 틴트는 `rgba(var(--green-rgb)/--accent-2-rgb/--pink-rgb, a)`.
+- 홈 히어로는 우주 사진 위라 로고/태그라인/스크롤 전 헤더는 `--white`, 히어로 하단은 `--c-1`로 페이드. 헤더는 스크롤 후 어두운 유리. 케이스 이미지는 `--case-shadow`(검은 접지 그림자 + 보라 빛 번짐).
 - 신규 섹션 추가 시 기존 컴포넌트처럼 `.section-label`, `fade-in` 클래스(`hooks/useFadeIn.js` 재사용), placeholder(`.ph`/`.ph-dark`) 패턴을 그대로 따를 것.
 - 컴포넌트는 섹션당 하나, 대부분 `'use client'` (스크롤/페이드인/인터랙션 때문). `app/page.js`만 순수 서버 컴포넌트.
 

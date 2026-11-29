@@ -52,3 +52,16 @@
 - [ ] Vercel Framework Preset을 Next.js로 변경 (대시보드, 코드 밖 작업 — 사용자가 직접 해야 함, 아래 안내 참고)
 - [x] CLAUDE.md 스택 섹션 업데이트
 - [x] `npm run build` 프로덕션 빌드 성공 확인 (정적 프리렌더링 OK)
+
+# 다크 리디자인 (보라→파랑) — 브랜치 `redesign/dark-duo`
+
+- [x] 비교 시안에서 키 컬러 결정 (보라→파랑)
+- [x] `:root` 토큰을 다크로 교체 (섹션 램프 c-1~4, fg/ink, 키 컬러, on-accent/surface/line/text-faint)
+- [x] 밝은 채움 위 글자 `--white` → `--on-accent`, 라이트 리터럴(모달·팝업·헤더 유리·스티키 CTA) 교체
+- [x] 이벤트 신청 시트(ODD 라이트 스타일) 다크 토큰으로 변환
+- [x] 푸터·이벤트 히어로 배경 다크로, 케이스 그림자 → 빛 번짐
+- [x] 자매 세트 9장 배경 제거(rembg) → `public/shop/sister/*.webp`, 홈 `Binary` 섹션 추가
+- [x] 로컬 프로덕션 빌드 + Playwright로 홈 / event / suneung / 신청 시트 확인
+- [ ] 브랜치 미리보기 배포 확인
+- [ ] main 머지(=실서비스 배포) — 사용자 확인 후
+- [ ] 자매 세트 구성·이름 확정 (현재 임시: A 2·5 / B 3·6 / C 7·8 / D 1·4 / E 9)

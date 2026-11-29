@@ -20,8 +20,8 @@ export default function HeroShaderBackground() {
         uDensity={0.6}
         uFrequency={3}
         color1="#02060F"
-        color2="#0c2e1a"
-        color3="#2a0b1c"
+        color2="#1a1240"
+        color3="#0b1a3a"
         brightness={0.3}
         grain="off"
         cDistance={4.2}
