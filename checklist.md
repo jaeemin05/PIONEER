@@ -64,7 +64,7 @@
 - [x] 로컬 프로덕션 빌드 + Playwright로 홈 / event / suneung / 신청 시트 확인
 - [ ] 브랜치 미리보기 배포 확인
 - [ ] main 머지(=실서비스 배포) — 사용자 확인 후
-- [ ] 자매 세트 구성·이름 확정 (현재 임시: A 2·5 / B 3·6 / C 7·8 / D 1·4 / E 9)
+- [ ] 자매 세트 짝 구성 확정 (현재 임시: 2·5 / 3·6 / 7·8 / 1·4 / 9 단독, 이름은 표시 안 함)
 
 ## 홈 리디자인 (시안 https://claude.ai/artifact/9TF6oQ3L1dFLXGZZEimX3K 적용)
 - [x] Header/Hero/PlaqueReveal/Heritage/Narrative/Shop(탭)/Destination/System/Footer 마크업 교체, Opening은 히어로에 흡수 후 삭제
