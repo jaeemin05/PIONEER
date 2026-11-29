@@ -40,14 +40,14 @@ export default function EventPopup() {
       <div className="event-popup-card">
         <button className="event-popup-close" onClick={close} aria-label="닫기">✕</button>
         <span className="event-popup-tag">EVENT</span>
-        <h3 className="event-popup-title">OPEN EVENT</h3>
-        <p className="event-popup-eligibility">서울·경기 거주 20대 한정!</p>
+        <h3 className="event-popup-title">수험생<br />무료 이벤트</h3>
+        <p className="event-popup-eligibility">서울·경기 거주 수험생 한정!</p>
         <p className="event-popup-desc">
           나의 우주를 담은 폰케이스를 디자인해드려요!
           <br />
-          선착순 30명 · 커스텀 <span style={{ color: 'var(--green)' }}>폰케이스</span> 제작 무료 이벤트
+          선착순 100명 · 커스텀 <span style={{ color: 'var(--green)' }}>폰케이스</span> 제작 무료 이벤트
         </p>
-        <a className="event-popup-cta" href="/event">지금 신청하기 →</a>
+        <a className="event-popup-cta" href="/suneung">지금 신청하기 →</a>
         <button className="event-popup-dismiss" onClick={dismissToday}>오늘 하루 보지 않기</button>
       </div>
     </div>
