@@ -19,12 +19,13 @@ export default function Header() {
       <nav>
         <a href="#narrative">Story</a>
         <a href="#shop">The PLANET</a>
+        <a href="#binary">자매 세트</a>
         <a
           href="#"
-          className="nav-cta"
+          className="h-btn nav-cta"
           onClick={(e) => { e.preventDefault(); open(); }}
         >
-          PLANET 만들기
+          PLANET 만들기 <span className="h-arrow">→</span>
         </a>
       </nav>
     </header>

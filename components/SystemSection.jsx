@@ -25,32 +25,25 @@ export default function SystemSection() {
   const gridFadeRef = useFadeIn();
 
   return (
-    <section id="system" className="section section-dark">
+    <section id="system" className="section">
       <div className="section-inner">
-        <div className="section-label">The PLANET</div>
-        <h2
-          style={{
-            fontFamily: "'Space Grotesk', sans-serif",
-            fontSize: "clamp(18px,3.2vw,52px)",
-            fontWeight: 700,
-            letterSpacing: "-0.02em",
-            marginBottom: "16px",
-            whiteSpace: "nowrap",
-          }}
-        >
-          Explore · Navigate · Launch
-        </h2>
-        <p
-          style={{
-            fontSize: "15px",
-            color: "var(--text-dim)",
-            maxWidth: "480px",
-            lineHeight: 1.85,
-          }}
-        >
+        <div className="section-label">How it works</div>
+        <h2 className="h-h2">Explore · Navigate · Launch</h2>
+        <p className="system-lede">
           고객의 행성은 분류되지 않습니다. 유형이 없습니다. 같은 행성은
           없습니다.
         </p>
+
+        {/* 실제 순서가 있는 3단계라 번호 + 이어진 선으로 표시 */}
+        <ol className="system-steps fade-in" ref={gridFadeRef}>
+          {PILLARS.map((pillar, i) => (
+            <li key={pillar.title}>
+              <span className="system-dot">{String(i + 1).padStart(2, "0")}</span>
+              <div className="system-title">{pillar.title}</div>
+              <p className="system-desc">{pillar.desc}</p>
+            </li>
+          ))}
+        </ol>
 
         <ImageSlot
           className="system-banner fade-in"
@@ -59,15 +52,6 @@ export default function SystemSection() {
           alt="Explore · Navigate · Launch"
           label="Explore · Navigate · Launch"
         />
-
-        <div className="system-grid fade-in" ref={gridFadeRef}>
-          {PILLARS.map((pillar) => (
-            <div key={pillar.title}>
-              <div className="system-title">{pillar.title}</div>
-              <p className="system-desc">{pillar.desc}</p>
-            </div>
-          ))}
-        </div>
 
         <p className="system-note">
           같은 세계여도 다른 순간이 있습니다. 같은 순간이어도 다른 세계가

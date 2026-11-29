@@ -6,19 +6,19 @@ export default function Footer() {
   const { open } = useSessionModal();
 
   return (
-    <footer>
+    <footer id="site-footer">
       <div className="footer-row">
         <div>
           <div className="footer-logo">PIONEER</div>
-          <span className="footer-dot">·</span>
           <div className="footer-tagline">Go. Lightly.</div>
         </div>
-        <div className="footer-links">
+        <nav className="footer-links" aria-label="푸터 메뉴">
           <a href="#narrative">Story</a>
           <a href="#shop">The PLANET</a>
+          <a href="#binary">자매 세트</a>
           <a href="#" onClick={(e) => { e.preventDefault(); open(); }}>Session</a>
           <a href="#">Instagram</a>
-        </div>
+        </nav>
       </div>
       <div className="footer-bottom">37°N 126°E · PIONEER Station · 2024</div>
     </footer>

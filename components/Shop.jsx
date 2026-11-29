@@ -1,6 +1,6 @@
 "use client";
 
-import { useFadeIn } from "@/hooks/useFadeIn";
+import { useState } from "react";
 import { useSessionModal } from "./SessionModalContext";
 import ShopCarousel from "./ShopCarousel";
 
@@ -148,69 +148,70 @@ const ORIGIN_ITEMS = [
   },
 ];
 
+// 라인업 탭 — 한 번에 한 라인만 보여줌(탭 바꿀 때 캐러셀을 새로 마운트)
+const LINES = {
+  signal: {
+    items: SIGNAL_ITEMS,
+    desc: "스테이션, 우주인, 플라크 — PIONEER 세계관을 담은 기성 라인입니다. 고르면 됩니다.",
+  },
+  origin: {
+    items: ORIGIN_ITEMS,
+    desc: "Navigator와의 대화로 만들어지는 단 하나의 PLANET입니다. 나의 Explore, Navigate, Launch로.",
+  },
+};
+
 export default function Shop() {
-  const signalHeaderFade = useFadeIn();
-  const dividerFade = useFadeIn();
-  const originHeaderFade = useFadeIn();
+  const [line, setLine] = useState("signal");
   const { open } = useSessionModal();
 
   return (
     <section id="shop" className="section">
       <div className="section-inner">
         <div className="section-label">The PLANET</div>
-        <h2
-          style={{
-            fontFamily: "'Space Grotesk', sans-serif",
-            fontSize: "clamp(32px,4.5vw,60px)",
-            fontWeight: 700,
-            letterSpacing: "-0.02em",
-          }}
-        >
+        <h2 className="h-h2">
           두 가지 방법으로
           <br />
           당신의 행성을 담습니다.
         </h2>
 
-        <div className="lineup-header fade-in" ref={signalHeaderFade}>
-          <div className="lineup-tag">Signal</div>
-          <div className="lineup-info">
-            <span className="lineup-title">SIGNAL</span>
-            <span className="lineup-desc">
-              스테이션, 우주인, 플라크 — PIONEER 세계관을 담은 기성 라인입니다.
-              고르면 됩니다.
-            </span>
-          </div>
-          <a href="#" className="btn-outline lineup-btn">
-            전체 보기
-          </a>
+        <div className="lineup-tabs" role="tablist" aria-label="라인업">
+          {Object.keys(LINES).map((k) => (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={line === k}
+              className="lineup-tab"
+              onClick={() => setLine(k)}
+            >
+              {k.toUpperCase()}
+            </button>
+          ))}
         </div>
 
-        <ShopCarousel items={SIGNAL_ITEMS} />
-
-        <div className="lineup-divider fade-in" ref={dividerFade} />
-
-        <div className="lineup-header fade-in" ref={originHeaderFade}>
-          <div className="lineup-tag origin">Origin</div>
-          <div className="lineup-info">
-            <span className="lineup-title">ORIGIN</span>
-            <span className="lineup-desc">
-              Navigator와의 대화로 만들어지는 단 하나의 PLANET입니다. 나의
-              Explore, Navigate, Launch로.
-            </span>
-          </div>
-          <a
-            href="#"
-            className="btn-filled lineup-btn"
-            onClick={(e) => {
-              e.preventDefault();
-              open();
-            }}
-          >
-            나의 PLANET 만들기
-          </a>
+        <div className="lineup-row">
+          <span className="lineup-desc">{LINES[line].desc}</span>
+          {line === "signal" ? (
+            <a href="#" className="h-btn ghost">
+              전체 보기 <span className="h-arrow">→</span>
+            </a>
+          ) : (
+            <a
+              href="#"
+              className="h-btn"
+              onClick={(e) => {
+                e.preventDefault();
+                open();
+              }}
+            >
+              나의 PLANET 만들기 <span className="h-arrow">→</span>
+            </a>
+          )}
         </div>
 
-        <ShopCarousel items={ORIGIN_ITEMS} />
+        <div className={`lineup-${line}`}>
+          <ShopCarousel key={line} items={LINES[line].items} />
+        </div>
       </div>
     </section>
   );

@@ -19,17 +19,17 @@ GitHub: https://github.com/jaeemin05/PIONEER
 - **배포/자동배포**: GitHub 리포(`jaeemin05/PIONEER`)와 `vercel git connect`로 연동해둠 — main 브랜치에 push하면 자동 배포됨.
 
 ## 구조 (app/page.js가 조립하는 순서, 컴포넌트는 components/)
-1. `Header` — 로고 + 내비 + 스크롤 시 solid 배경 전환 (`site-header.scrolled`)
-2. `Hero` + `Hero3D` — 로고/태그라인 + 별 파티클 배경(3D)
-3. `Opening` — 카피 인트로
-4. `PlaqueReveal` — 제품(The Plaque) 첫 소개
-5. `HeritageTeaser` — 파이오니어 10호/금속판 헤리티지 티저 → `pioneer-heritage.html`로 링크(빌드 안 함, 링크만 유지)
-6. `Narrative` — 6단계 스토리 슬라이더(dots/arrows/swipe/drag/keyboard, `useState` 기반)
-7. `Shop` + `ShopCarousel` — 제품 라인업: **Signal**(기성) / **Origin**(커스텀, 세션 모달 유도). 모바일 폭에서는 무한루프 스와이퍼로 전환(로드 시 1회만 판정, 리사이즈 반응 없음 — 원본 그대로 유지한 의도된 갭)
-8. `Experience` — Navigator 세션 진행 방식(Stop → Talk → Receive)
-9. `Destination` — CTA 섹션
-10. `SystemSection` — Explore · Navigate · Launch
-11. `Footer` + `SessionModal`/`SessionModalContext` — 세션 신청 모달, 4곳(Header/Shop/Destination/Footer)에서 Context로 트리거
+홈 전용 스타일은 `app/home.css`(page.js에서 import, 2026-11-30 리디자인 — 시안 https://claude.ai/artifact/9TF6oQ3L1dFLXGZZEimX3K). `globals.css`엔 이벤트/관리자와 공유하는 것만 남김.
+1. `Header` — 로고 + 내비 + 흰 박스 CTA(`.h-btn`), 스크롤 시 어두운 유리(`#site-header.scrolled`)
+2. `Hero` + `Hero3D` — 사진/별 위에 행성 지평선 빛 + 궤도선, 큰 제목 "행성을 팝니다, 케이스에 담아서."(예전 `Opening` 섹션 문구를 흡수 — Opening 컴포넌트는 삭제됨)
+3. `PlaqueReveal` — 제품(The Plaque) 첫 소개
+4. `HeritageTeaser` — 파이오니어 10호/금속판 헤리티지 티저 → `pioneer-heritage.html`로 링크(빌드 안 함, 링크만 유지)
+5. `Narrative` — 6단계 스토리 슬라이더(궤도선 진행 표시/arrows/swipe/drag/keyboard, `useState` 기반)
+6. `Shop` + `ShopCarousel` — 제품 라인업 탭: **Signal**(기성) / **Origin**(커스텀, 세션 모달 유도), 탭마다 캐러셀 하나. 모바일 폭에서는 무한루프 스와이퍼로 전환(로드 시 1회만 판정, 리사이즈 반응 없음 — 원본 그대로 유지한 의도된 갭)
+7. `Binary` — 자매 세트(쌍성) 섹션
+8. `Destination` — CTA 섹션
+9. `SystemSection` — Explore · Navigate · Launch (번호 + 이어진 선)
+10. `Footer` + `SessionModal`/`SessionModalContext` — 세션 신청 모달, 4곳(Header/Shop/Destination/Footer)에서 Context로 트리거
 
 ## 이미지 (public/, 섹션별 하위 폴더로 정리됨)
 Hero, Plaque Reveal, Heritage(spacecraft/plaque), Narrative 6개, Shop Signal 9개 + Origin 14개, System 3개 — 전부 실제 이미지 연결 완료. 폴더 구조와 각 슬롯 채우는 법은 `context-notes.md`의 "public/ 이미지 폴더 구조" 및 "이미지 슬롯 시스템(ImageSlot)" 항목 참고.

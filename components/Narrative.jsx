@@ -142,68 +142,82 @@ export default function Narrative() {
   }, [current, slideTo]);
 
   return (
-    <section id="narrative" ref={sectionRef}>
-      <div className="narrative-header">
-        <div className="section-label" style={{ marginBottom: 0 }}>
-          The Story
+    <section id="narrative" className="section" ref={sectionRef}>
+      <div className="section-inner">
+        <div className="narrative-header">
+          <div>
+            <div className="section-label">The Story</div>
+            <h2 className="h-h2">
+              멈춘 적 없는 항해에서,
+              <br />
+              나의 행성을 발견하기까지
+            </h2>
+          </div>
+          <div className="slider-controls">
+            <button
+              className="slider-btn"
+              aria-label="이전"
+              onClick={() => slideTo(current - 1)}
+            >
+              ←
+            </button>
+            <button
+              className="slider-btn"
+              aria-label="다음"
+              onClick={() => slideTo(current + 1)}
+            >
+              →
+            </button>
+          </div>
         </div>
-        <div className="slider-controls">
-          <span className="slider-counter">
-            {String(current + 1).padStart(2, "0")} /{" "}
-            {String(TOTAL).padStart(2, "0")}
-          </span>
-          <div className="slider-dots">
-            {SCENES.map((_, i) => (
-              <button
-                key={i}
-                className={`slider-dot${i === current ? " active" : ""}`}
-                aria-label={`Scene ${i + 1}`}
-                onClick={() => slideTo(i)}
-              />
+
+        <div
+          className={`slider-track-wrap${dragging ? " dragging" : ""}`}
+          ref={wrapRef}
+        >
+          <div
+            className="slider-track"
+            ref={trackRef}
+            style={{ transform: `translateX(-${current * sceneWidth}px)` }}
+          >
+            {SCENES.map((scene, i) => (
+              <div className="narrative-scene" key={i}>
+                <ImageSlot
+                  className="scene-img"
+                  src={scene.img}
+                  alt={scene.imgLabel}
+                  label={scene.imgLabel}
+                  subLines={[scene.imgSub]}
+                />
+                <div className="scene-text">
+                  <span className="scene-num">{scene.num}</span>
+                  <div className="scene-title">{scene.title}</div>
+                  <p className="scene-copy">{scene.copy}</p>
+                  <span className="scene-en">{scene.en}</span>
+                </div>
+              </div>
             ))}
           </div>
-          <button
-            className="slider-btn"
-            aria-label="이전"
-            onClick={() => slideTo(current - 1)}
-          >
-            ←
-          </button>
-          <button
-            className="slider-btn"
-            aria-label="다음"
-            onClick={() => slideTo(current + 1)}
-          >
-            →
-          </button>
         </div>
-      </div>
 
-      <div
-        className={`slider-track-wrap${dragging ? " dragging" : ""}`}
-        ref={wrapRef}
-      >
-        <div
-          className="slider-track"
-          ref={trackRef}
-          style={{ transform: `translateX(-${current * sceneWidth}px)` }}
-        >
+        {/* 장면 진행 — 궤도선 위의 점. 지나온 구간은 보라→파랑으로 채움 */}
+        <div className="story-track" role="tablist" aria-label="스토리 장면">
+          <div
+            className="story-track-fill"
+            style={{ width: `${(current / (TOTAL - 1)) * 100}%` }}
+          />
           {SCENES.map((scene, i) => (
-            <div className="narrative-scene" key={i}>
-              <ImageSlot
-                className="scene-img"
-                src={scene.img}
-                alt={scene.imgLabel}
-                label={scene.imgLabel}
-                subLines={[scene.imgSub]}
-              />
-              <div className="scene-text">
-                <span className="scene-num">{scene.num}</span>
-                <div className="scene-title">{scene.title}</div>
-                <p className="scene-copy">{scene.copy}</p>
-                <span className="scene-en">{scene.en}</span>
-              </div>
-            </div>
+            <button
+              key={i}
+              type="button"
+              role="tab"
+              aria-selected={i === current}
+              className="story-tab"
+              onClick={() => slideTo(i)}
+            >
+              <span>{String(i + 1).padStart(2, "0")}</span>
+              {scene.title}
+            </button>
           ))}
         </div>
       </div>

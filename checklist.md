@@ -65,3 +65,9 @@
 - [ ] 브랜치 미리보기 배포 확인
 - [ ] main 머지(=실서비스 배포) — 사용자 확인 후
 - [ ] 자매 세트 구성·이름 확정 (현재 임시: A 2·5 / B 3·6 / C 7·8 / D 1·4 / E 9)
+
+## 홈 리디자인 (시안 https://claude.ai/artifact/9TF6oQ3L1dFLXGZZEimX3K 적용)
+- [x] Header/Hero/PlaqueReveal/Heritage/Narrative/Shop(탭)/Destination/System/Footer 마크업 교체, Opening은 히어로에 흡수 후 삭제
+- [x] 홈 스타일 `app/home.css`로 분리, globals.css의 홈 전용 규칙 삭제 (공유: .section/.section-label/.btn-filled/.btn-outline/footer 기본값 유지)
+- [x] Playwright 확인: 데스크톱 1280 / 모바일 390 (가로 넘침 없음, 탭·스토리 이동 수치 확인), /suneung 영향 없음
+- [ ] 미리보기 확인 후 main 머지

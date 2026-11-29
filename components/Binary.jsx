@@ -19,7 +19,7 @@ export default function Binary() {
     <section id="binary" className="section">
       <div className="section-inner">
         <div className="section-label">Binary · 자매 세트</div>
-        <h2 className="binary-h2">
+        <h2 className="h-h2">
           서로를 도는
           <br />
           두 개의 행성

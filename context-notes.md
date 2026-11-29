@@ -66,3 +66,13 @@ public/
 - 자매 세트: 원본은 회백색 배경이 붙은 RGB라 rembg(u2net) + 알파 1px 침식(밝은 테두리 제거) → 높이 640 webp(각 24~48KB). 원본 PNG 9장은 리포 루트에 미추적 상태로 둠(사용자 파일).
 - `#destination::before` 거대 '·' 글리프: 다크에선 흰 원판으로 도드라져 0.03→0.015.
 - System.jpg 안의 형광초록 좌표 글자는 이미지에 박혀 있어 CSS로 못 바꿈 — 필요하면 이미지 교체.
+
+## 홈 리디자인 적용 (2026-11-30)
+- 홈 스타일을 `app/home.css`로 분리. App Router는 라우트에서 import한 전역 CSS를 그 라우트에서만 로드 → /event·/suneung에는 안 실림(확인함). 클래스 충돌 피하려고 새 공통 클래스는 `.h-` 접두사(`.h-btn`, `.h-h2`).
+- `footer {}` 기본 규칙은 이벤트 푸터(`<footer id="event-footer">`)도 쓰고 있어서 globals에 남김. 홈 푸터는 `#site-footer`로 따로 스타일.
+- Opening 섹션 삭제: 문구("행성을 팝니다, 케이스에 담아서.")를 히어로 제목으로 올림. 첫 화면에서 뭘 파는지 바로 보이게 하려는 시안 결정.
+- Narrative: 슬라이더 로직(wrap 폭 실측 translateX, 스와이프/드래그/키보드)은 그대로, 점 대신 장면 제목이 달린 궤도선 진행 표시. 390px에서 4번 장면 클릭 시 translateX = 3 × 342px 정확히 일치 확인.
+- Shop: Signal/Origin을 위아래로 두 캐러셀 → 탭 하나씩. `key={line}`로 탭 바꿀 때 캐러셀 재마운트(내부 rAF/측정 상태 초기화 목적).
+- 히어로 사진: Hero3D가 사진을 원본 밝기로 그려서 시안보다 훨씬 밝았음 → `.hero-shade` 상단 0.7까지 어둡게.
+- 모바일 가로 넘침: We Made 케이스 뒤 440px 빛 번짐이 390 폭을 넘음 → `#plaque-reveal { overflow: hidden }`.
+- 새 이미지: `public/plaque-reveal/origin-plaque.webp`(86KB, 기존 3.2MB PNG 대신 홈에서 사용. PNG는 EventConcept가 계속 씀).

@@ -1,7 +1,7 @@
 import { SessionModalProvider } from '@/components/SessionModalContext';
+import './home.css';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
-import Opening from '@/components/Opening';
 import PlaqueReveal from '@/components/PlaqueReveal';
 import HeritageTeaser from '@/components/HeritageTeaser';
 import Narrative from '@/components/Narrative';
@@ -19,7 +19,6 @@ export default function Home() {
       <EventPopup />
       <Header />
       <Hero />
-      <Opening />
       <PlaqueReveal />
       <HeritageTeaser />
       <Narrative />
