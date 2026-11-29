@@ -3,13 +3,13 @@
 
 import { useFadeIn } from '@/hooks/useFadeIn';
 
-// 짝 구성은 사진만 보고 잡은 임시값 — 확정되면 여기만 고치면 됨 (이름은 표시하지 않음)
+// 세트 구성·이름은 사진만 보고 잡은 임시값 — 확정되면 여기만 고치면 됨
 const PAIRS = [
-  { imgs: ['/shop/sister/sister-02.webp', '/shop/sister/sister-05.webp'] },
-  { imgs: ['/shop/sister/sister-03.webp', '/shop/sister/sister-06.webp'] },
-  { imgs: ['/shop/sister/sister-07.webp', '/shop/sister/sister-08.webp'] },
-  { imgs: ['/shop/sister/sister-01.webp', '/shop/sister/sister-04.webp'] },
-  { imgs: ['/shop/sister/sister-09.webp'] },
+  { set: 'Set A', name: 'MOON', desc: '민트와 보라를 서로 뒤집은 한 쌍', imgs: ['/shop/sister/sister-02.webp', '/shop/sister/sister-05.webp'] },
+  { set: 'Set B', name: 'Heart Planet', desc: 'Little moon, big dreams', imgs: ['/shop/sister/sister-03.webp', '/shop/sister/sister-06.webp'] },
+  { set: 'Set C', name: 'Pink Moon', desc: '같은 달을 두 가지 결로', imgs: ['/shop/sister/sister-07.webp', '/shop/sister/sister-08.webp'] },
+  { set: 'Set D', name: 'Twilight', desc: '해 질 녘 라벤더 하늘', imgs: ['/shop/sister/sister-01.webp', '/shop/sister/sister-04.webp'] },
+  { set: 'Set E', name: 'Deep Sky', desc: '짙은 파랑 밤하늘', imgs: ['/shop/sister/sister-09.webp'] },
 ];
 
 export default function Binary() {
@@ -28,14 +28,19 @@ export default function Binary() {
 
         <div className="binary-grid fade-in" ref={fadeRef}>
           {PAIRS.map((p) => (
-            <article key={p.imgs[0]} className={`binary-pair${p.imgs.length === 1 ? ' solo' : ''}`}>
+            <article key={p.set} className={`binary-pair${p.imgs.length === 1 ? ' solo' : ''}`}>
               <div className="binary-stage">
                 <svg className="binary-orbit" viewBox="0 0 400 200" aria-hidden="true">
                   <ellipse cx="200" cy="100" rx={p.imgs.length === 1 ? 120 : 190} ry={p.imgs.length === 1 ? 44 : 60} />
                 </svg>
                 {p.imgs.map((src) => (
-                  <img key={src} src={src} alt="자매 폰케이스" loading="lazy" />
+                  <img key={src} src={src} alt={`${p.name} 자매 폰케이스`} loading="lazy" />
                 ))}
+              </div>
+              <div className="binary-meta">
+                <span>{p.set}</span>
+                <h3>{p.name}</h3>
+                <p>{p.desc}</p>
               </div>
             </article>
           ))}
