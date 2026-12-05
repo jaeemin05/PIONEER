@@ -1,3 +1,5 @@
+import BusinessInfo from "../BusinessInfo";
+
 export default function EventFooter() {
   return (
     <footer id="event-footer">
@@ -8,6 +10,7 @@ export default function EventFooter() {
         <a href="/#shop">The PLANET 보기</a>
         <a href="#">Instagram</a>
       </div>
+      <BusinessInfo className="biz-info-center" />
     </footer>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useSessionModal } from './SessionModalContext';
+import BusinessInfo from './BusinessInfo';
 
 export default function Footer() {
   const { open } = useSessionModal();
@@ -20,7 +21,10 @@ export default function Footer() {
           <a href="#">Instagram</a>
         </nav>
       </div>
-      <div className="footer-bottom">37°N 126°E · PIONEER Station · 2024</div>
+      <div className="footer-bottom">
+        <BusinessInfo />
+        <div>37°N 126°E · PIONEER Station · 2024</div>
+      </div>
     </footer>
   );
 }

@@ -947,7 +947,7 @@
         .event-agree input { margin-top: 3px; }
 
         /* FOOTER */
-        #event-footer { padding: 64px 24px; text-align: center; }
+        #event-footer { padding: 64px 24px 120px; text-align: center; } /* 아래 120px: 하단 고정 참여 버튼에 사업자 정보가 가리지 않게 */
         .event-footer-logo {
             font-family: 'Space Grotesk', sans-serif;
             font-weight: 700;
@@ -970,6 +970,23 @@
             text-decoration: none;
         }
         .event-footer-links a:hover { color: var(--fg); }
+
+        /* 사업자 정보 (홈·이벤트 푸터 공통) */
+        .biz-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+            margin: 0 0 14px;
+            font-family: 'Noto Sans KR', sans-serif;
+            font-size: 12px;
+            letter-spacing: 0;
+            line-height: 1.6;
+            color: var(--text-faint);
+            word-break: keep-all;
+        }
+        .biz-info div { display: flex; gap: 6px; }
+        .biz-info dd { margin: 0; color: var(--text-dim); }
+        .biz-info-center { justify-content: center; margin-top: 28px; }
 
         /* CTA 강조 — .btn-filled는 사이트 전역 클래스라 건드리지 않고,
            이 페이지의 CTA 버튼에만 붙는 .event-cta에 숨쉬는 스케일 +
